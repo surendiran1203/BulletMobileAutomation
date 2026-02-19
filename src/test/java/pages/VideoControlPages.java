@@ -23,14 +23,14 @@ public class VideoControlPages extends BasePage {
     private final By UnderstoodButton;
     public VideoControlPages(AppiumDriver driver) {
         super(driver);
-        playbackPauseIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), null);
-        playbackPlayIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Play\"]"), null);
-        unmuteButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute player\"]"), null);
-        settingButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Player settings\"]"), null);
-        reportVideo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"REPORT VIDEO\"]"), null);
-        reasonToReportVideo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Sexual Content\"]"), null);
-        submitButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Submit\"]"), null);
-        bulletWatermark = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Bullet watermark\"]"), null);
+        playbackPauseIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), By.xpath("//XCUIElementTypeButton[@name=\"short_drama_player_uiview_uibutton_playbutton\"]"));
+        playbackPlayIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Play\"]"), By.xpath("//XCUIElementTypeButton[@name=\"short_drama_player_uiview_uibutton_playbutton\"]"));
+        unmuteButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute player\"]"), By.xpath("//XCUIElementTypeButton[@name=\"ic audio full\"]"));
+        settingButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Player settings\"]"), By.xpath("//XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeButton[5]"));
+        reportVideo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"REPORT VIDEO\"]"), By.xpath("//XCUIElementTypeTable[@name=\"short_drama_settings_view_controller_settings_tableView\"]/XCUIElementTypeCell"));
+        reasonToReportVideo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Sexual Content\"]"), By.xpath("//XCUIElementTypeTextView"));
+        submitButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Submit\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Submit\"]"));
+        bulletWatermark = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Bullet watermark\"]"), By.xpath("//XCUIElementTypeImage[@name=\"watermark_logo\"]"));
         UnderstoodButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Understood\"]"), null);
     }
 

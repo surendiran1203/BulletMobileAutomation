@@ -19,9 +19,9 @@ public class LikeUnlikePages extends BasePage {
     private final By shareButtonVerify;
     public LikeUnlikePages(AppiumDriver driver) {
         super(driver);
-        likeButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Like\"]"), null);
-        shareButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Content share\"]"), null);
-        shareButtonVerify = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Share To\"]"), null);
+        likeButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Like\"]"), By.xpath("//XCUIElementTypeButton[@name=\"right_container_like_button\"]"));
+        shareButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Content share\"]"), By.xpath("//XCUIElementTypeButton[@name=\"forward\"]"));
+        shareButtonVerify = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Share To\"]"), By.xpath("//XCUIElementTypeCollectionView[@name=\"activityCollectionView\"]"));
     }
 
     public void tapIfElementNotVisibleClickElement(By locator) {

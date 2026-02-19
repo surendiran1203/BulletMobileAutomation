@@ -17,11 +17,11 @@ public class SearchPages extends BasePage {
     private final By homeNavigationIcon;
     public SearchPages(AppiumDriver driver) {
         super(driver);
-        searchBar = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore...\"]"), null);
-        searchIcon = byLocator(driver, By.xpath("//android.widget.EditText/android.widget.Button"), null);
-        firstContent = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Last Searched\"]"), null);
+        searchBar = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore...\"]"), By.xpath("//XCUIElementTypeTextField[@value=\"Explory...\"]"));
+        searchIcon = byLocator(driver, By.xpath("//android.widget.EditText/android.widget.Button"), By.xpath("//XCUIElementTypeButton[@name=\"Search\"]"));
+        firstContent = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Last Searched\"]"), By.xpath("//XCUIElementTypeStaticText[@name='Last Searched']"));
         searchBar2 = byLocator(driver, By.xpath("//android.widget.EditText"), null);
-        firstContentSelect = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Amma Hendathi Drama poster\"]"), null);
+        firstContentSelect = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Amma Hendathi Drama poster\"]"), By.xpath("(//XCUIElementTypeCollectionView//XCUIElementTypeCell)[1]"));
         bulletWaterMark = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Bullet watermark\"]"), null);
         seriesListed = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Khara Aaropi Kon?\"]"), null);
         cancelIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Cancel\"]"), null);

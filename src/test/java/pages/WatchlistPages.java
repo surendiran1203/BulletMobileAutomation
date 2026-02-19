@@ -15,10 +15,10 @@ public class WatchlistPages extends BasePage {
     public WatchlistPages(AppiumDriver driver) {
         super(driver);
         myListClickLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My List\"]"), null);
-        watchlistClickLocator = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add to watchlist\"]"), null);
-        editWatchlistClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Edit my watchlist\"]"), null);
-        deleteFromWatchlist = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Remove from watchlist\"]"), null);
-        afterDeleteSave = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Save\"]"), null);
+        watchlistClickLocator = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add to watchlist\"]"), By.xpath("//XCUIElementTypeButton[@name='ic add to playlist']"));
+        editWatchlistClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Edit my watchlist\"]"), By.xpath("//XCUIElementTypeCollectionView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton"));
+        deleteFromWatchlist = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Remove from watchlist\"]"), By.xpath("//XCUIElementTypeCollectionView/XCUIElementTypeCell[1]/XCUIElementTypeOther/XCUIElementTypeButton"));
+        afterDeleteSave = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Save\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Yes\"]"));
     }
 
     public void myListClick() {

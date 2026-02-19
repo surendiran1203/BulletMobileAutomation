@@ -36,24 +36,24 @@ public class HomeScreenPages extends BasePage {
 
     public HomeScreenPages(AppiumDriver driver) {
         super(driver);
-        HomeNavClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Home\"]"), null);
-        SFDBannerDisplay = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"App logo\"]"), null);
-        SFDBannerClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"WATCH NOW\"]"), null);
-        relatedEpisodeVerify = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Back\"]"), null);
-        exploreClickLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore\"]"), null);
+        HomeNavClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Home\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Home\"]"));
+        SFDBannerDisplay = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"App logo\"]"), By.xpath("//XCUIElementTypeApplication[@name=\"Bullet\"]" + "/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther" + "/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther" + "/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther" + "/XCUIElementTypeOther/XCUIElementTypeCollectionView"));
+        SFDBannerClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"WATCH NOW\"]"), By.xpath("//XCUIElementTypeWindow/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeImage[2]"));
+        relatedEpisodeVerify = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Back\"]"), By.xpath("//XCUIElementTypeImage"));
+        exploreClickLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Explore\"]"));
         episodesListButton = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[8]"), null);
-        myListClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My List\"]"), null);
-        walletIconClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Wallet\"]"), null);
-        bulletImageDisplay = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"App logo\"]"), null);
-        searchIconHomePage = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Search\"]"), null);
-        searchTextView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"SEARCH\"]"), null);
-        searchCancelButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Cancel\"]"), null);
-        profileIconHomePage = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Profile\"]"), null);
-        profileTextView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"PROFILE\"]"), null);
-        SFDBannerVerify = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), null);
-        backIconClickLocator = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Back\"]"), null);
-        closeSheet = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Close sheet\"]"), null);
-        CloseAddButton = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Close\"]"), null);
+        myListClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My List\"]"), By.xpath("//XCUIElementTypeButton[@name=\"My List\"]"));
+        walletIconClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Wallet\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Wallet\"]"));
+        bulletImageDisplay = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"App logo\"]"), By.xpath("//XCUIElementTypeImage[@name='logoutIcon']"));
+        searchIconHomePage = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Search\"]"), By.xpath("//XCUIElementTypeButton[@name=\"ic nav search\"]"));
+        searchTextView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"SEARCH\"]"), By.xpath(" //XCUIElementTypeTextField[@value=\"Explory...\"]"));
+        searchCancelButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Cancel\"]"), By.xpath("//XCUIElementTypeButton[@name=\"ic cross circle\"]"));
+        profileIconHomePage = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Profile\"]"), By.xpath("//XCUIElementTypeImage[@name=\"profileIcon\"]"));
+        profileTextView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"PROFILE\"]"), By.xpath("//XCUIElementTypeApplication[@name=\"Bullet\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]"));
+        SFDBannerVerify = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Episodes\"]"));
+        backIconClickLocator = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Back\"]"), By.xpath("//XCUIElementTypeButton[@name=\\\"ic nav back\\\"]"));
+        closeSheet = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Close sheet\"]"), By.xpath("//XCUIElementTypeApplication[@name=\"Bullet\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[2]/XCUIElementTypeCollectionView/XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[3]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeImage[2]"));
+        CloseAddButton = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Close\"]"), By.xpath("//XCUIElementTypeApplication[@name=\"Bullet\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton"));
         subscriptionCancel = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore Unlimited Shows\"]"), null);
         blackAddClose = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Close\"]"), null);
     }

@@ -45,8 +45,8 @@ public class LoginPage extends BasePage {
     public LoginPage(AppiumDriver driver) {
         super(driver);
         arrowTick = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View"), null);
-        mobileNum = byLocator(driver, By.xpath("//android.widget.EditText"), null);
-        nextArrow = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Submit phone number\"]"), null);
+        mobileNum = byLocator(driver, By.xpath("//android.widget.EditText"), By.xpath("//XCUIElementTypeTextField[@value=\"Enter phone number\"]"));
+        nextArrow = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Submit phone number\"]"), By.xpath("//XCUIElementTypeApplication[@name='Bullet']/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton"));
         otpAllowButton = byLocator(driver, By.xpath("//android.widget.Button[@resource-id=\"com.google.android.gms:id/positive_button\"]"), null);
         HindiSelect = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View[1]/android.view.View"), null);
         KannadaSelect = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View[2]/android.view.View"), null);
@@ -57,11 +57,11 @@ public class LoginPage extends BasePage {
         BengaliSelect = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View[7]/android.view.View"), null);
         EnglishSelect = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View[8]/android.view.View"), null);
         addPreferenceButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Tap to add preferences\"]"), null);
-        emailIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Switch to Email\"]"), null);
-        OtpField = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Enter OTP\"]"), null);
-        googleIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Signin with google\"]"), null);
-        googleAccountSelect = byLocator(driver, By.xpath("(//android.widget.LinearLayout[@resource-id=\"com.google.android.gms:id/container\"])[1]/android.widget.LinearLayout"), null);
-        resendButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"RESEND\"]"), null);
+        emailIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Switch to Email\"]"), By.xpath("//XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeButton[1]"));
+        OtpField = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Enter OTP\"]"), By.xpath("(//XCUIElementTypeTextField[contains(@value,'Enter OTP')])[1]"));
+        googleIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Signin with google\"]"), By.xpath("//XCUIElementTypeApplication[@name=\"Bullet\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeButton[2]"));
+        googleAccountSelect = byLocator(driver, By.xpath("(//android.widget.LinearLayout[@resource-id=\"com.google.android.gms:id/container\"])[1]/android.widget.LinearLayout"), By.xpath("//XCUIElementTypeLink[contains(@name, 'gmail.com')]"));
+        resendButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"RESEND\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Resend\"]"));
         otpTextValidation = byLocator(driver, By.xpath("//android.widget.Toast[@text=\"Either OTP is not valid or has expired\"]"), null);
         emailTextField = byLocator(driver, By.xpath("//android.widget.EditText"), null);
         orText = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"or\"]"), null);

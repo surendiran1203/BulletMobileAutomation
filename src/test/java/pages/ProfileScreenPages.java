@@ -20,18 +20,18 @@ public class ProfileScreenPages extends BasePage {
     private final By deactivatePopup;
     public ProfileScreenPages(AppiumDriver driver) {
         super(driver);
-        nameWithId = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"UID:\"]"), null);
-        profilePhoto = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"User profile picture\"]"), null);
-        editIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Edit profile\"]"), null);
-        walletInfo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Your wallet\"]"), null);
-        earnRewardTab = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Earn Rewards\"]"), null);
-        myWatchlist = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My Watchlist\"]"), null);
-        appSettings = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"App Settings\"]"), null);
+        nameWithId = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"UID:\"]"), By.xpath("//XCUIElementTypeStaticText[contains(@name, 'UID:')]"));
+        profilePhoto = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"User profile picture\"]"), By.xpath("//XCUIElementTypeImage[@name=\"profileIcon\"]"));
+        editIcon = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Edit profile\"]"), By.xpath("//XCUIElementTypeButton[@name=\"pencilIcon\"]"));
+        walletInfo = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Your wallet\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Your wallet\"]"));
+        earnRewardTab = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Earn Rewards\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Earn rewards\"]"));
+        myWatchlist = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My Watchlist\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"My watchlist\"]"));
+        appSettings = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"App Settings\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"App settings\"]"));
         languagePreferences = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Language Preferences\"]"), null);
-        helpCentre = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Help Centre\"]"), null);
-        logout = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Log out\"]"), null);
-        termsAndConditions = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Terms & Conditions\"]"), null);
-        deactivateAccount = byLocator(driver, By.xpath("//Q0.s0/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[4]/android.view.View"), null);
+        helpCentre = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Help Centre\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Help centre\"]"));
+        logout = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Log out\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Log out\"]"));
+        termsAndConditions = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Terms & Conditions\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Terms & Conditions\"]"));
+        deactivateAccount = byLocator(driver, By.xpath("//Q0.s0/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[4]/android.view.View"), By.xpath("//XCUIElementTypeStaticText[@name=\"Delete account\"]"));
         deactivatePopup = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Are you sure you want to deactivate your account? By doing so, you'll lose access to your account.\"]"), null);
     }
 

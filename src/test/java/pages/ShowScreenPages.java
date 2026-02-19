@@ -40,27 +40,27 @@ public class ShowScreenPages extends BasePage {
     private final By HomeNavClick;
     public ShowScreenPages(AppiumDriver driver) {
         super(driver);
-        ExploreClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore\"]"), null);
+        ExploreClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Explore\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Explore\"]"));
         WatchlistClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add To Watchlist\"]"), null);
-        ageRestrictionText = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]"), null);
+        ageRestrictionText = byLocator(driver, By.xpath("//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]"), By.xpath("**/XCUIElementTypeStaticText[`name CONTAINS 'RATED'`]"));
         languageLabels = byLocator(driver, By.xpath("//android.widget.TextView"), null);
-        episodeView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), null);
+        episodeView = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Episodes\"]"));
         CloseAddButton = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Close\"]"), null);
-        startViewText = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"START\"]"), null);
-        watchListButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add to watchlist\"]"), null);
-        likeButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Like\"]"), null);
-        shareButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Content share\"]"), null);
-        FirstTrailerCell = byLocator(driver, By.xpath("//android.widget.FrameLayout[@resource-id=\"com.bulletshorts:id/exo_subtitles\"]/android.view.View"), null);
-        CurrentTrailerCell = byLocator(driver, By.xpath("//android.widget.FrameLayout[@resource-id=\"com.bulletshorts:id/exo_subtitles\"]/android.view.View"), null);
+        startViewText = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"START\"]"), By.xpath("//XCUIElementTypeButton[@name=\"play\"]"));
+        watchListButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add to watchlist\"]"), By.xpath("//XCUIElementTypeButton[@name=\"ic add to playlist\"]"));
+        likeButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Like\"]"), By.xpath("//XCUIElementTypeButton[@name=\"right_container_like_button\"]"));
+        shareButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Content share\"]"), By.xpath("//XCUIElementTypeButton[@name=\"forward\"]"));
+        FirstTrailerCell = byLocator(driver, By.xpath("//android.widget.FrameLayout[@resource-id=\"com.bulletshorts:id/exo_subtitles\"]/android.view.View"), By.xpath("//XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther"));
+        CurrentTrailerCell = byLocator(driver, By.xpath("//android.widget.FrameLayout[@resource-id=\"com.bulletshorts:id/exo_subtitles\"]/android.view.View"), By.xpath("//XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther"));
         UnderstoodButton = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Understood\"]"), null);
-        muteUnmuteButtonClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute player\"]"), null);
-        startNavigation = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), null);
+        muteUnmuteButtonClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute player\"]"), By.xpath("//XCUIElementTypeButton[@name=\"ic audio full\"]"));
+        startNavigation = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), By.xpath("//XCUIElementTypeButton[@name=\"short_drama_player_uiview_uibutton_playbutton\"]"));
         episodeNumber01 = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"E1\"]"), null);
-        episodesClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), null);
-        episodePopup = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), null);
+        episodesClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Episodes\"]"));
+        episodePopup = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Episodes\"]"), By.xpath("//XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[2]"));
         isEpisodesDisplayed = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"1 – 10\"]"), null);
-        isBackButtonDisplayed = byLocator(driver, By.xpath("//Q0.s0/android.view.View/android.view.View/android.view.View/android.view.View[2]"), null);
-        HomeNavClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Home\"]"), null);
+        isBackButtonDisplayed = byLocator(driver, By.xpath("//Q0.s0/android.view.View/android.view.View/android.view.View/android.view.View[2]"), By.xpath("//XCUIElementTypeButton[@name=\"ic nav back\"]"));
+        HomeNavClick = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Home\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Home\"]"));
     }
 
     public void exploreIconSelect() {

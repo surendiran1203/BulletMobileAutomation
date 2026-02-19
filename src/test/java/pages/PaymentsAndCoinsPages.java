@@ -27,9 +27,9 @@ public class PaymentsAndCoinsPages extends BasePage {
     private final By coinVerification;
     public PaymentsAndCoinsPages(AppiumDriver driver) {
         super(driver);
-        completeTasksAndEarnCoins = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Complete tasks and earn coins\"]"), null);
+        completeTasksAndEarnCoins = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Complete tasks and earn coins\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Complete tasks and earn coins\"]"));
         coinsPresent = byLocator(driver, By.xpath("(//android.view.View[@content-desc=\"Bullet coin image\"])[1]"), null);
-        coinsTransaction = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Your coin transactions\"]"), null);
+        coinsTransaction = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Your coin transactions\"]"), By.xpath("//XCUIElementTypeStaticText[@name=\"Your coin transactions\"]"));
         coinsPresent1 = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"150\"]"), null);
         coinsPresent2 = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"300\"]"), null);
         coinsPresent3 = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"389\"]"), null);

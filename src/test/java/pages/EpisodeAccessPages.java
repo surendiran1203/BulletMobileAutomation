@@ -41,16 +41,16 @@ public class EpisodeAccessPages extends BasePage {
         firstPaymentSelect = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"150\"]"), null);
         paymentGateway = byLocator(driver, By.xpath("(//android.widget.LinearLayout[@resource-id=\"com.android.vending:id/0_resource_name_obfuscated\"])[4]/android.widget.LinearLayout[1]"), null);
         buyCoinsButton = byLocator(driver, By.xpath("//android.view.ViewGroup[@resource-id=\"com.android.vending:id/button_group\"]"), null);
-        bulletIcon = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Bullet watermark\"]"), null);
+        bulletIcon = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Bullet watermark\"]"), By.xpath("//XCUIElementTypeButton[@name=\\\"ic bullet logo full\\\"]"));
         selectPaymentContrast = byLocator(driver, By.xpath("(//android.widget.LinearLayout[@resource-id=\"com.android.vending:id/0_resource_name_obfuscated\"])[10]/android.widget.ImageView"), null);
-        testCardAlwaysApproveLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Test card, always approves\"]"), null);
+        testCardAlwaysApproveLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Test card, always approves\"]"), By.xpath("(//XCUIElementTypeStaticText[@name=\\\"Episode Unlocked\\\"])"));
         isEpisodeUnlocked = byLocator(driver, By.xpath("(//android.widget.TextView[@text=\"Episode Unlocked\"])[1]"), null);
         testCardAlwaysDeclineLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Test card, always declines\"]"), null);
         paymentDeclineErrorLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Error\"]"), null);
         gotItButtonClick = byLocator(driver, By.xpath("//android.view.ViewGroup[@resource-id=\"com.android.vending:id/button_group\"]"), null);
-        pauseButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Play\"]"), null);
-        adMuteorUnmute = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute Ad\"]"), null);
-        playButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), null);
+        pauseButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Play\"]"), By.xpath("//XCUIElementTypeButton[@name=\\\"short_drama_player_uiview_uibutton_playbutton\\\"]"));
+        adMuteorUnmute = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Mute/Unmute Ad\"]"), By.xpath("//XCUIElementTypeButton[@name=\"Close Advertisement\"]"));
+        playButton = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Pause\"]"), By.xpath("//XCUIElementTypeButton[@name=\"short_drama_player_uiview_uibutton_playbutton\"]"));
     }
 
     public boolean isUnlockVideoPopupDisplayed() {

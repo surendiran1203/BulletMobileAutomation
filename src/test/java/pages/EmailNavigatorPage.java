@@ -11,8 +11,6 @@ import java.util.regex.Pattern;
 
 public class EmailNavigatorPage extends BasePage {
 
-    private AppiumDriver driver;
-
     public EmailNavigatorPage(AppiumDriver driver) {
         super(driver);
     }
@@ -59,4 +57,3 @@ public class EmailNavigatorPage extends BasePage {
         }
     }
 }
-

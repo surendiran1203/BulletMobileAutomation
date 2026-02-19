@@ -1,17 +1,13 @@
 package scenarios.stepDefinitions;
 
 import context.TestContext;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import org.checkerframework.checker.units.qual.A;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import pages.EpisodeAccessPages;
-import pages.ShowScreenPages;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
 

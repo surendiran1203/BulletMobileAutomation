@@ -1,7 +1,6 @@
 package scenarios.stepDefinitions;
 
 import context.TestContext;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -10,14 +9,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import pages.LikeUnlikePages;
-import pages.ShowScreenPages;
-import pages.WatchlistPages;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
 
 
 public class LikeUnlikeStepdefs {
-    private static final Logger log = LoggerFactory.getLogger(scenarios.stepDefinitions.LikeUnlikeStepdefs.class);
+    private static final Logger log = LoggerFactory.getLogger(LikeUnlikeStepdefs.class);
     private final LikeUnlikePages likeUnlikePages;
     CredsLoader credsLoader;
     ConfigLoader configLoader;

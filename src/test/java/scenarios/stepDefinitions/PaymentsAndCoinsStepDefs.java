@@ -1,7 +1,6 @@
 package scenarios.stepDefinitions;
 
 import context.TestContext;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -13,7 +12,7 @@ import utilities.ConfigLoader;
 import utilities.CredsLoader;
 
 public class PaymentsAndCoinsStepDefs {
-        private static final Logger log = LoggerFactory.getLogger(scenarios.stepDefinitions.PaymentsAndCoinsStepDefs.class);
+        private static final Logger log = LoggerFactory.getLogger(PaymentsAndCoinsStepDefs.class);
         private final PaymentsAndCoinsPages paymentsAndCoinsPages;
         CredsLoader credsLoader;
         ConfigLoader configLoader;

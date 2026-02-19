@@ -2,29 +2,21 @@ package pages;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.pagefactory.AndroidFindBy;
-import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.By;
 
 public class ApiDemosPage extends BasePage {
 
-    @AndroidFindBy(accessibility = "Accessibility")
-    private WebElement accessibilityOption;
-
-    @AndroidFindBy(accessibility = "Preference")
-    private WebElement preferenceOption;
-
-    @AndroidFindBy(accessibility = "3. Preference dependencies")
-    private WebElement preferenceDependenciesOption;
-
-    @AndroidFindBy(id = "android:id/checkbox")
-    private WebElement wifiCheckBox;
-
+    // Android locators
+    private final By accessibilityOption;
+    private final By preferenceOption;
+    private final By preferenceDependenciesOption;
+    private final By wifiCheckBox;
     public ApiDemosPage(AppiumDriver driver) {
         super(driver);
-        PageFactory.initElements(new AppiumFieldDecorator(driver), this);
+        accessibilityOption = byLocator(driver, AppiumBy.accessibilityId("Accessibility"), null);
+        preferenceOption = byLocator(driver, AppiumBy.accessibilityId("Preference"), null);
+        preferenceDependenciesOption = byLocator(driver, AppiumBy.accessibilityId("3. Preference dependencies"), null);
+        wifiCheckBox = byLocator(driver, By.id("android:id/checkbox"), null);
     }
 
     public void clickOnAccessibility() {
@@ -49,10 +41,7 @@ public class ApiDemosPage extends BasePage {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        String isChecked = wifiCheckBox.getAttribute("checked");
-        if(isChecked.equalsIgnoreCase("true")){
-            return true;
-        }
-        return false;
+        String isChecked = getAttribute(wifiCheckBox, "checked");
+        return "true".equalsIgnoreCase(isChecked);
     }
 }

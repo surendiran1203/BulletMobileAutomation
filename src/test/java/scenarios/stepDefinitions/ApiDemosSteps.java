@@ -8,7 +8,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 import pages.ApiDemosPage;
-import pages.UiKitCatalogPage;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
 

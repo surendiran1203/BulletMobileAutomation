@@ -3,24 +3,18 @@ package scenarios.stepDefinitions;
 import context.TestContext;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import org.checkerframework.checker.units.qual.A;
-import org.openqa.selenium.WebElement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
-import pages.EpisodeAccessPages;
-import pages.ShowScreenPages;
 import pages.VideoControlPages;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
 
 public class VideoControlStepDefs {
-        private static final Logger log = LoggerFactory.getLogger(scenarios.stepDefinitions.VideoControlStepDefs.class);
+        private static final Logger log = LoggerFactory.getLogger(VideoControlStepDefs.class);
         private final VideoControlPages videoControlPages;
         CredsLoader credsLoader;
         ConfigLoader configLoader;

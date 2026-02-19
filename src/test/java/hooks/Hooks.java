@@ -8,10 +8,8 @@ import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
-import io.cucumber.java.hu.De;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.remote.DesiredCapabilities;
@@ -20,7 +18,6 @@ import utilities.ConfigLoader;
 import utilities.CredsLoader;
 
 import java.io.File;
-import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
@@ -67,7 +64,7 @@ public class Hooks {
         context.videoControlPages = new VideoControlPages(context.driver);
         context.watchlistPages = new WatchlistPages(context.driver);
         context.likeUnlikePages = new LikeUnlikePages(context.driver);
-        context.otp = new String(String.valueOf(context.driver));
+        context.otp = "";
         context.profileScreenPages = new ProfileScreenPages(context.driver);
         context.searchPages = new SearchPages(context.driver);
         context.paymentsAndCoinsPages = new PaymentsAndCoinsPages(context.driver);
@@ -105,7 +102,6 @@ public class Hooks {
                 driver = null;
             }
         }
-
     }
 
     public void initializeDriver(Scenario scenario) throws MalformedURLException {
@@ -113,68 +109,77 @@ public class Hooks {
         executionMode = System.getProperty("executionMode", "local");
         String platformName = System.getProperty("platformName", "Android");
 
+        if (executionMode.equalsIgnoreCase("local")) {
+            initLocalDriver(platformName);
+        } else if (executionMode.equalsIgnoreCase("BrowserStack")) {
+            initBrowserStackDriver(platformName, scenario);
+        }
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+        System.out.println("driver initialization completed******************");
+    }
+
+    private void initLocalDriver(String platformName) throws MalformedURLException {
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability("platformName", platformName);
         capabilities.setCapability("appium:deviceName", System.getProperty("deviceName", "Testdevice"));
 
-        if (executionMode.equalsIgnoreCase("local")) {
-            if (platformName.equalsIgnoreCase("Android")) {
-                capabilities.setCapability("appium:automationName", "UiAutomator2");
-                String appPath = System.getProperty("appPath");
-                if (appPath == null || appPath.trim().isEmpty()) {
-                    System.out.println("WARNING: No appPath provided, skipping app capability");
-                } else if (!(new File(appPath).exists())) {
-                    System.out.println("WARNING: APK file not found at: " + appPath);
-                } else {
-                    capabilities.setCapability("appium:app", appPath);
-                }
-                driver = new AndroidDriver(new URL("http://localhost:4723"), capabilities);
-            } else if (platformName.equalsIgnoreCase("iOS")) {
-                capabilities.setCapability("appium:automationName", "XCUITest");
-                capabilities.setCapability("appium:udid", "6AF6C6C9-B963-4CE2-ADE6-D2F8E4CFCFBA");
-                capabilities.setCapability("appium:noReset", true);
-                capabilities.setCapability("appium:forceAppLaunch", true);
-                driver = new IOSDriver(new URL("http://localhost:4723"), capabilities);
+        if (platformName.equalsIgnoreCase("Android")) {
+            capabilities.setCapability("appium:automationName", "UiAutomator2");
+            String appPath = System.getProperty("appPath");
+            if (appPath != null && !appPath.trim().isEmpty() && new File(appPath).exists()) {
+                capabilities.setCapability("appium:app", appPath);
+            } else {
+                System.out.println("WARNING: No valid appPath provided, skipping app capability");
             }
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+            driver = new AndroidDriver(new URL("http://localhost:4723"), capabilities);
 
-        } else if (executionMode.equalsIgnoreCase("BrowserStack")) {
-
-            DesiredCapabilities caps = new DesiredCapabilities();
-            Map<String, Object> bstackOptions = new HashMap<>();
-
-            bstackOptions.put("userName",
-                    System.getProperty("browserstackUser", System.getenv("BS_USERNAME")));
-            bstackOptions.put("accessKey",
-                    System.getProperty("browserstackKey", System.getenv("BS_ACCESS_KEY")));
-
-            bstackOptions.put("deviceName",
-                    System.getProperty("deviceName", System.getenv("DEVICE_NAME")));
-            bstackOptions.put("osVersion",
-                    System.getProperty("platformVersion", System.getenv("PLATFORM_VERSION")));
-
-            bstackOptions.put("projectName", "Regression");
-            bstackOptions.put("buildName", buildName);
-            bstackOptions.put("sessionName", scenario.getName());
-            bstackOptions.put("consoleLogs", "info");
-
-            caps.setCapability("platformName",
-                    System.getProperty("platformName", System.getenv("PLATFORM_NAME")));
-            caps.setCapability("appium:automationName", "UiAutomator2");
-            caps.setCapability("appium:app",
-                    System.getProperty("appPath", System.getenv("APP_PATH")));
-
-            caps.setCapability("bstack:options", bstackOptions);
-
-            driver = new AndroidDriver(
-                    new URL("https://hub-cloud.browserstack.com/wd/hub"),
-                    caps
-            );
-
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+        } else if (platformName.equalsIgnoreCase("iOS")) {
+            capabilities.setCapability("appium:automationName", "XCUITest");
+            capabilities.setCapability("appium:udid", System.getProperty("udid", "6AF6C6C9-B963-4CE2-ADE6-D2F8E4CFCFBA"));
+            capabilities.setCapability("appium:noReset", true);
+            capabilities.setCapability("appium:forceAppLaunch", true);
+            String appPath = System.getProperty("appPath");
+            if (appPath != null && !appPath.trim().isEmpty()) {
+                capabilities.setCapability("appium:app", appPath);
+            }
+            driver = new IOSDriver(new URL("http://localhost:4723"), capabilities);
         }
+    }
 
-        System.out.println("driver initialization completed******************");
+    private void initBrowserStackDriver(String platformName, Scenario scenario) throws MalformedURLException {
+        DesiredCapabilities caps = new DesiredCapabilities();
+        Map<String, Object> bstackOptions = new HashMap<>();
+
+        bstackOptions.put("userName",
+                System.getProperty("browserstackUser", System.getenv("BS_USERNAME")));
+        bstackOptions.put("accessKey",
+                System.getProperty("browserstackKey", System.getenv("BS_ACCESS_KEY")));
+        bstackOptions.put("deviceName",
+                System.getProperty("deviceName", System.getenv("DEVICE_NAME")));
+        bstackOptions.put("osVersion",
+                System.getProperty("platformVersion", System.getenv("PLATFORM_VERSION")));
+        bstackOptions.put("projectName", "Regression");
+        bstackOptions.put("buildName", buildName);
+        bstackOptions.put("sessionName", scenario.getName());
+        bstackOptions.put("consoleLogs", "info");
+        bstackOptions.put("noBlankPolling", true);
+
+        caps.setCapability("platformName", platformName);
+        caps.setCapability("appium:app",
+                System.getProperty("appPath", System.getenv("APP_PATH")));
+        caps.setCapability("bstack:options", bstackOptions);
+
+        URL bsUrl = new URL("https://hub-cloud.browserstack.com/wd/hub");
+
+        // Create the correct driver type based on platform
+        if (platformName.equalsIgnoreCase("iOS")) {
+            caps.setCapability("appium:automationName", "XCUITest");
+            driver = new IOSDriver(bsUrl, caps);
+        } else {
+            caps.setCapability("appium:automationName", "UiAutomator2");
+            driver = new AndroidDriver(bsUrl, caps);
+        }
     }
 
     private String getConfig(String key) {

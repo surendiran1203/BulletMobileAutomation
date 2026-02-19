@@ -1,19 +1,14 @@
 package scenarios.stepDefinitions;
 
 import context.TestContext;
-import io.appium.java_client.android.AndroidDriver;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
-import pages.EmailNavigatorPage;
 import pages.LoginPage;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
@@ -81,6 +76,11 @@ public class LoginStepdefs {
     @Then("User Enter the OTP Number in the respective field")
     public void userEnterTheOTPNumberInTheRespectiveField() {
         Assert.assertTrue(loginPage.isOTPfieldisDisplayed(),"Otp entry field is not visible");
+        try {
+            Thread.sleep(20);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         loginPage.otpEntry();
     }
 

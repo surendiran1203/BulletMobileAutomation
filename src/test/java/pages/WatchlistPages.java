@@ -1,72 +1,58 @@
 package pages;
 
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.pagefactory.AndroidFindBy;
-import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import org.checkerframework.checker.units.qual.A;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 
-public class WatchlistPages extends BasePage{
+public class WatchlistPages extends BasePage {
 
-    @AndroidFindBy(xpath = "//android.widget.TextView[@text=\"My List\"]")
-    public WebElement myListClick;
-
-    @AndroidFindBy(xpath = "//android.view.View[@content-desc=\"Add to watchlist\"]")
-    public WebElement watchlistClick;
-
-    @AndroidFindBy(xpath = "//android.view.View[@content-desc=\"Edit my watchlist\"]")
-    public WebElement editWatchlistClick;
-
-    @AndroidFindBy(xpath = "//android.widget.ImageView[@content-desc=\"Remove from watchlist\"]")
-    public WebElement deleteFromWatchlist;
-
-    @AndroidFindBy(xpath = "//android.widget.TextView[@text=\"Save\"]")
-    public WebElement afterDeleteSave;
-
-
-
-
+    private final By myListClickLocator;
+    private final By watchlistClickLocator;
+    private final By editWatchlistClick;
+    private final By deleteFromWatchlist;
+    private final By afterDeleteSave;
     public WatchlistPages(AppiumDriver driver) {
         super(driver);
+        myListClickLocator = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"My List\"]"), null);
+        watchlistClickLocator = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Add to watchlist\"]"), null);
+        editWatchlistClick = byLocator(driver, By.xpath("//android.view.View[@content-desc=\"Edit my watchlist\"]"), null);
+        deleteFromWatchlist = byLocator(driver, By.xpath("//android.widget.ImageView[@content-desc=\"Remove from watchlist\"]"), null);
+        afterDeleteSave = byLocator(driver, By.xpath("//android.widget.TextView[@text=\"Save\"]"), null);
     }
-    public void myListClick(){
-        click(myListClick);
+
+    public void myListClick() {
+        click(myListClickLocator);
     }
 
     public int getWatchlistCount() {
         try {
-            // Adjust the xpath according to actual Android UI text
             WebElement watchlistElement = driver.findElement(By.xpath(
                     "//android.widget.TextView[contains(@text,'titles have been added to')]")
             );
 
             String text = watchlistElement.getAttribute("text");
-            // Example: "3 titles have been added to"
             String numberPart = text.replaceAll("(\\d+).*", "$1");
-
             return Integer.parseInt(numberPart);
 
         } catch (NoSuchElementException e) {
-            return 0; // empty case
+            return 0;
         }
     }
 
-    public void watchlistClick(){
-        click(watchlistClick);
+    public void watchlistClick() {
+        click(watchlistClickLocator);
     }
 
-    public void clickEditWatchlist(){
+    public void clickEditWatchlist() {
         click(editWatchlistClick);
     }
 
-    public void clickDeleteShowWatchlist(){
+    public void clickDeleteShowWatchlist() {
         click(deleteFromWatchlist);
     }
 
-    public void afterDeleteSaveWatchlist(){
+    public void afterDeleteSaveWatchlist() {
         click(afterDeleteSave);
     }
 }

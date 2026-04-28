@@ -29,7 +29,7 @@ public class LanguagePreference extends BasePage {
 
     public void languageSelectforNewUsers() {
         // Try to close the add banner if present (fixed: was casting WebElement to By)
-        clickIfPresent(closeAddBanner);
+//        clickIfPresent(closeAddBanner);
 
         click(HindiLanguageSelect);
         click(KannadaSelect);

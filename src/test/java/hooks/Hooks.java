@@ -132,6 +132,8 @@ public class Hooks {
             } else {
                 System.out.println("WARNING: No valid appPath provided, skipping app capability");
             }
+            capabilities.setCapability("appium:appPackage", "com.bulletshorts");
+            capabilities.setCapability("appium:appActivity", "com.bullet.DefaultLauncher");
             driver = new AndroidDriver(new URL("http://localhost:4723"), capabilities);
 
         } else if (platformName.equalsIgnoreCase("iOS")) {

@@ -134,6 +134,7 @@ public class LoginPage extends BasePage {
             wait.until(ExpectedConditions.elementToBeClickable(otpField));
             driver.findElement(otpField).click();
 
+
             AndroidDriver androidDriver = (AndroidDriver) this.driver;
             androidDriver.pressKey(new KeyEvent(AndroidKey.DIGIT_9));
             androidDriver.pressKey(new KeyEvent(AndroidKey.DIGIT_8));
